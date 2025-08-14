@@ -20,7 +20,7 @@ export class Login {
     this.authServicio.login(this.usuario, this.password).subscribe(exito => {
       if (exito) {
         localStorage.setItem('user', 'true');
-        this.router.navigate(['/home']); 
+        this.router.navigate(['/']); 
       } else {
         this.error = 'Usuario o contraseña incorrectos';
       }
