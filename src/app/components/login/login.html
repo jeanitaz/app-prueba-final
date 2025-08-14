@@ -1,0 +1,32 @@
+<body>
+    <div class="banner">
+        <div class="form-container">
+            <form (ngSubmit)="login()" #loginForm="ngForm">
+                <div class="log-in-container">
+                    <h2>Iniciar Sesión</h2>
+
+                    <label for="usuario">Usuario</label>
+                    <input [(ngModel)]="usuario" name="usuario" type="text" id="usuario"
+                        placeholder="Ingresa tu usuario" required>
+
+                    <label for="password-login">Contraseña</label>
+                    <input [(ngModel)]="password" name="password" type="password" id="password-login"
+                        placeholder="Ingresa tu contraseña" required>
+
+                    <button type="submit">Entrar</button>
+
+                    <a routerLink="/registro-usuario" routerLinkActive="router-link-active">
+                        ¿No tienes cuenta? <span style="cursor:pointer; color:#ffd;">Regístrate</span>
+                    </a>
+                </div>
+            </form>
+            
+            
+            
+        </div>
+        @if(error){
+<div class="error">{{error}}</div>
+}
+    </div>
+</body>
+

@@ -1,0 +1,40 @@
+<div class="body">
+<div class="register-book-container">
+  <h2>Registrar Libro</h2>
+  <form [formGroup]="registroFrom" (ngSubmit)="registrarLibro()" id="bookForm">
+    <div class="form-group">
+      <label for="titulo">Título del libro</label>
+      <input style="color: black;" type="text" id="titulo" name="titulo" placeholder="Ej: Cien años de soledad" required>
+      @if(registroFrom.get('titulo')?.touched && registroFrom.get('titulo')?.invalid){
+                <span class="error text-red-500">El titulo es obligatorio</span>
+            }
+    </div>
+
+    <div class="form-group">
+      <label for="autor">Autor</label>
+      <input style="color: black;" type="text" id="autor" name="autor" placeholder="Ej: Gabriel García Márquez" required>
+      @if(registroFrom.get('autor')?.touched && registroFrom.get('autor')?.invalid){
+                <span class="error text-red-500">El autor es obligatorio</span>
+            }
+    </div>
+
+    <div class="form-group">
+      <label for="precio">Precio</label>
+      <input style="color: black;" type="number" id="precio" name="precio" placeholder="Ej: Editorial Sudamericana">
+      @if(registroFrom.get('precio')?.touched && registroFrom.get('precio')?.invalid){
+                <span class="error text-red-500">El precio es obligatorio</span>
+            }
+    </div>
+
+    <div class="form-group">
+      <label for="anio">Año de publicación</label>
+      <input style="color: black;" type="number" id="anio" name="anio" min="1000" max="2025" placeholder="Ej: 1967" required>
+      @if(registroFrom.get('anio')?.touched && registroFrom.get('tianiotulo')?.invalid){
+                <span class="error text-red-500">El anio es obligatorio</span>
+            }
+    </div>
+
+    <button type="submit" class="btn-submit">Registrar Libro</button>
+  </form>
+</div>
+</div>
